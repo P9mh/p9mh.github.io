@@ -116,9 +116,9 @@
 <div class="main">
   <aside>
     <div class="release">
-      <div>Latest Release: <span class="v">0.2.1</span></div>
+      <div>Latest Release: <span class="v">0.2.3</span></div>
       <div>Release Date: <span class="d">December 2, 2026</span></div>
-      <a href="https://github.com/P9mh/p9mh.github.io/releases/tag/v0.2.1">ASM Lab 0.2.1 Release Notes</a>
+      <a href="https://github.com/P9mh/p9mh.github.io/releases/tag/v0.2.3">ASM Lab 0.2.3 Release Notes</a>
     </div>
 
     <div class="os">
@@ -127,8 +127,8 @@
         Windows version
       </h3>
       <p class="note">(Windows 10 and 11, 64-bit)</p>
-      <p>Installer: <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/ASM-Lab-0.2.1-windows-x64.msi">MSI</a> <sup>(Recommended)</sup> <small>(35.8 MB)</small></p>
-      <p>Portable: <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/ASM-Lab-0.2.1-windows-x64.zip">ZIP</a> <small>(45.0 MB)</small></p>
+      <p>Installer: <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.3/ASM-Lab-0.2.3-windows-x64.msi">MSI</a> <sup>(Recommended)</sup> <small>(35.8 MB)</small></p>
+      <p>Portable: <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.3/ASM-Lab-0.2.3-windows-x64.zip">ZIP</a> <small>(45.1 MB)</small></p>
       <p class="req">Needs the <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist">Visual C++ Redistributable</a> (x64). NASM programs work right away; MASM and C/C++ also need <a href="https://visualstudio.microsoft.com/downloads/">Visual Studio Build Tools</a> with "Desktop development with C++".</p>
     </div>
 
@@ -138,8 +138,8 @@
         Linux version
       </h3>
       <p class="note">(x86-64; tested on Kali and Arch)</p>
-      <p><a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/ASM-Lab-0.2.1-kali-linux-x86_64.tar.gz">Kali Linux archive</a> <small>(5.0 MB)</small></p>
-      <p><a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/ASM-Lab-0.2.1-arch-linux-x86_64.tar.gz">Arch Linux archive</a> <small>(5.3 MB)</small></p>
+      <p><a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.3/ASM-Lab-0.2.3-kali-linux-x86_64.tar.gz">Kali Linux archive</a> <small>(5.3 MB)</small></p>
+      <p><a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.3/ASM-Lab-0.2.3-arch-linux-x86_64.tar.gz">Arch Linux archive</a> <small>(5.6 MB)</small></p>
       <p class="req">Extract it and start <code>bin/AsmLab</code>. First install the tools:</p>
       <p class="cmd-label">Kali:</p>
       <code class="cmd">sudo apt install libqt6widgets6 qt6-qpa-plugins nasm gcc g++ binutils gdb make</code>
@@ -148,15 +148,16 @@
     </div>
 
     <div class="boxed">
-      <p><b>Checksums:</b> <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/SHA256SUMS">SHA256SUMS</a></p>
+      <p><b>Checksums:</b> <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.3/SHA256SUMS">SHA256SUMS</a></p>
       <p>The Windows packages are not code-signed yet. If SmartScreen says "Windows protected your PC", choose <b>More info → Run anyway</b>.</p>
-      <p><b>Qt source code</b> (LGPL-3.0, used by the Windows packages): <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/qtbase-everywhere-src-6.8.3.tar.xz">qtbase</a> · <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/qtsvg-everywhere-src-6.8.3.tar.xz">qtsvg</a></p>
+      <p><b>Qt source code</b> (LGPL-3.0, used by the Windows packages): <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.3/qtbase-everywhere-src-6.8.3.tar.xz">qtbase</a> · <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.3/qtsvg-everywhere-src-6.8.3.tar.xz">qtsvg</a></p>
       <p><b>Found a problem?</b> <a href="https://github.com/P9mh/p9mh.github.io/issues">Report it here</a>.</p>
     </div>
   </aside>
 
   <article>
     <p>ASM Lab runs your program as a real process and pauses it after every machine instruction, so you can watch exactly what the CPU does: which registers change, how the stack grows and shrinks with PUSH, POP and CALL, and what each byte of memory holds. Changed values are highlighted, and the <b>Explain</b> panel says in plain words what the last instruction did ("RBX: 0x0 → 0x7"), with diagrams of the stack frame, pointers and value flow. It is made for learning: every panel is designed so that a beginner can follow along, and nothing it shows is guessed.</p>
+    <p>Went one step too far? <b>Step Back</b> undoes it. With <b>Record</b> on, ASM Lab keeps every instruction of a run, so you can go back over a whole loop or function call, <b>Run Back</b> to the last breakpoint, or right-click a register, a flag or a byte in memory and ask <b>When did this change?</b> to land just before the instruction that changed it. Going back writes the recorded values back into the real process; nothing is run again, so output is not printed twice.</p>
     <p>The <b>ABI Guard</b> catches the most confusing kind of assembly bug, a broken calling convention. If a procedure forgets to restore RBX, leaves the stack misaligned or unbalanced, or skips the shadow space, ASM Lab stops at the exact CALL or RET where the rule is broken and explains what went wrong, following the Windows x64 or System V rules. The editor understands assembly too: completion only offers operands that actually assemble, the real assembler checks your code as you type, and Go to Definition, Find References, formatting and quick fixes work for MASM, NASM and GAS.</p>
     <p>ASM Lab also helps when assembly meets C and C++. It checks your assembly against its C declarations, tests a routine against a C version on 10,000 generated inputs, times both, and shows your code beside what the compiler made. <b>Inspect Built Executable</b> shows what the linker put into your program and how the loader placed it in memory. Projects can have many files, DLLs, static libraries or a Makefile, and everything also works from the command line with <code>asmlab-cli</code>. Below are screenshots of ASM Lab at work.</p>
 
@@ -178,6 +179,7 @@
     <h2>Features</h2>
     <ul class="features">
       <li>Step Into, Step Over, Step Out, Run to Cursor and Set Next Instruction</li>
+      <li>Time travel: Step Back, Record, Run Back and “When did this change?”</li>
       <li>Registers, flags, vector registers, stack, memory and memory map, updated after every step</li>
       <li>Explain panel and diagrams: stack frame, pointers, memory before and after, value flow</li>
       <li>ABI Guard for the Windows x64 and System V calling conventions</li>
@@ -195,7 +197,7 @@
     <ol class="start">
       <li>Install ASM Lab and open <b>File → Open Sample → NASM tour</b> (or the MASM <b>Tour</b> if Visual Studio is installed; on Linux, the NASM tour).</li>
       <li>Press <b>F5</b>. The program is built and stops at its first instruction.</li>
-      <li>Press <b>F11</b> to run one instruction at a time, and watch the Registers, Stack and Explain panels.</li>
+      <li>Press <b>F11</b> to run one instruction at a time, and watch the Registers, Stack and Explain panels. Went too far? <b>Ctrl+F11</b> steps back.</li>
       <li>Set a breakpoint with <b>F9</b> and press <b>F5</b> to run to it.</li>
       <li>Try <b>File → New Project</b>, choose a kind and an assembler, and make the starter program your own.</li>
     </ol>
