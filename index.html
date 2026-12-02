@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASM Lab - x64 assembly IDE and debugger</title>
+<meta name="description" content="ASM Lab is a free IDE and debugger for x64 assembly on Windows and Linux. Write MASM, NASM or GNU assembly and step through the real program one instruction at a time.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta property="og:title" content="ASM Lab">
+<meta property="og:description" content="A free x64 assembly IDE and debugger for Windows and Linux. Step through the real CPU, one instruction at a time.">
+<meta property="og:image" content="https://p9mh.github.io/images/tour.webp">
+<style>
+  :root {
+    --band-1: #1c2347;
+    --band-2: #3b3f8f;
+    --page: #fdfbea;
+    --ink: #1d1d1f;
+    --muted: #5d5d66;
+    --link: #1a5fd0;
+    --line: #d8d3b8;
+    --accent-red: #c8271f;
+    --accent-green: #1f7a2e;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  code { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: 0.88em; background: #f1eed9; padding: 1px 5px; border-radius: 3px; }
+
+  /* header band */
+  header {
+    background: linear-gradient(180deg, var(--band-1), var(--band-2));
+    color: #fff; padding: 18px 16px; border-bottom: 1px solid #12162e;
+  }
+  .brand { display: flex; align-items: center; justify-content: center; gap: 22px; max-width: 900px; margin: 0 auto; }
+  .brand img { width: 96px; height: 96px; flex: none; }
+  .brand h1 { margin: 0; font-size: 2rem; font-weight: 600; letter-spacing: -0.01em; }
+  .brand p { margin: 4px 0 0; font-size: 1.2rem; font-weight: 300; line-height: 1.35; color: #e4e6ff; }
+
+  /* intro */
+  .intro { text-align: center; padding: 18px 16px 20px; border-bottom: 2px dotted var(--line); }
+  .intro h2 { margin: 6px 0 14px; font-size: 1.35rem; }
+  .intro p { margin: 6px auto; max-width: 720px; }
+
+  /* two columns */
+  .main { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 36px; max-width: 1500px; margin: 0 auto; padding: 24px 16px 40px; }
+  aside { display: grid; gap: 14px; align-content: start; }
+  .release { display: grid; gap: 8px; font-size: 1.05rem; font-weight: 600; }
+  .release .v { color: var(--accent-red); }
+  .release .d { color: var(--accent-green); }
+  .os { display: grid; gap: 8px; padding-top: 6px; }
+  .os h3 { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 1.08rem; }
+  .os h3 svg { width: 36px; height: 36px; flex: none; }
+  .os .note { color: var(--muted); margin: 0; }
+  .os p { margin: 0; }
+  .os small { color: var(--muted); }
+  .req { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  .cmd { font-size: 0.82rem; display: block; padding: 6px 8px; white-space: normal; overflow-wrap: anywhere; }
+  .cmd-label { font-size: 0.85rem; color: var(--muted); margin: 2px 0 -4px; }
+  .boxed { border-top: 1px dotted var(--line); padding-top: 12px; font-size: 0.93rem; display: grid; gap: 6px; }
+  .boxed p { margin: 0; }
+
+  article { min-width: 0; }
+  article p { margin: 0 0 14px; }
+  article h2 { font-size: 1.25rem; margin: 34px 0 12px; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin: 22px 0 10px; }
+  .shots figure { margin: 0; }
+  .shots a { display: block; border: 1px solid #b9b39a; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); background: #000; }
+  .shots img { display: block; width: 100%; height: auto; }
+  .shots figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 8px; text-align: center; }
+  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; padding: 0; margin: 0; list-style: none; }
+  .features li { padding-left: 16px; position: relative; }
+  .features li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; background: var(--band-2); }
+  ol.start { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+  footer { border-top: 2px dotted var(--line); text-align: center; color: var(--muted); font-size: 0.88rem; padding: 18px 16px 28px; }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 1000px) {
+    .main { grid-template-columns: minmax(0, 1fr); }
+    .shots { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+    .features { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .brand { flex-direction: column; text-align: center; gap: 10px; }
+    .brand img { width: 72px; height: 72px; }
+    .brand p { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images/icon-256.png" alt="ASM Lab icon" width="96" height="96">
+    <div>
+      <h1>ASM Lab</h1>
+      <p>x64 assembly IDE and debugger for Windows and Linux<br>Step through the real CPU, one instruction at a time</p>
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <h2>What is ASM Lab?</h2>
+  <p>ASM Lab is a free IDE and debugger for learning and writing x64 assembly.</p>
+  <p>It supports MASM and NASM on Windows, and NASM and GNU assembly on Linux, alone or together with C and C++.</p>
+  <p>Press F5 and your program stops at its first instruction. Nothing is emulated: every value you see is read from the real process.</p>
+  <p>Start with the built-in tour under <b>File → Open Sample</b>, then <a href="#start">follow the first steps</a>.</p>
+</section>
+
+<div class="main">
+  <aside>
+    <div class="release">
+      <div>Latest Release: <span class="v">0.2.1</span></div>
+      <div>Release Date: <span class="d">December 2, 2026</span></div>
+      <a href="https://github.com/P9mh/p9mh.github.io/releases/tag/v0.2.1">ASM Lab 0.2.1 Release Notes</a>
+    </div>
+
+    <div class="os">
+      <h3>
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="16" height="16" fill="#1e78d6"/><rect x="19" y="1" width="16" height="16" fill="#1e78d6"/><rect x="1" y="19" width="16" height="16" fill="#1e78d6"/><rect x="19" y="19" width="16" height="16" fill="#1e78d6"/></svg>
+        Windows version
+      </h3>
+      <p class="note">(Windows 10 and 11, 64-bit)</p>
+      <p>Installer: <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/ASM-Lab-0.2.1-windows-x64.msi">MSI</a> <sup>(Recommended)</sup> <small>(35.8 MB)</small></p>
+      <p>Portable: <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/ASM-Lab-0.2.1-windows-x64.zip">ZIP</a> <small>(45.0 MB)</small></p>
+      <p class="req">Needs the <a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist">Visual C++ Redistributable</a> (x64). NASM programs work right away; MASM and C/C++ also need <a href="https://visualstudio.microsoft.com/downloads/">Visual Studio Build Tools</a> with "Desktop development with C++".</p>
+    </div>
+
+    <div class="os">
+      <h3>
+        <svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="20" rx="11" ry="14" fill="#222"/><ellipse cx="18" cy="23" rx="7" ry="10" fill="#fff"/><circle cx="14.5" cy="11" r="2.4" fill="#fff"/><circle cx="21.5" cy="11" r="2.4" fill="#fff"/><circle cx="15" cy="11.4" r="1.1" fill="#222"/><circle cx="21" cy="11.4" r="1.1" fill="#222"/><path d="M15 15 L18 17.5 L21 15 Z" fill="#f2b705"/><ellipse cx="11.5" cy="33.5" rx="5" ry="2" fill="#f2b705"/><ellipse cx="24.5" cy="33.5" rx="5" ry="2" fill="#f2b705"/></svg>
+        Linux version
+      </h3>
+      <p class="note">(x86-64; tested on Kali and Arch)</p>
+      <p><a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/ASM-Lab-0.2.1-kali-linux-x86_64.tar.gz">Kali Linux archive</a> <small>(5.0 MB)</small></p>
+      <p><a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/ASM-Lab-0.2.1-arch-linux-x86_64.tar.gz">Arch Linux archive</a> <small>(5.3 MB)</small></p>
+      <p class="req">Extract it and start <code>bin/AsmLab</code>. First install the tools:</p>
+      <p class="cmd-label">Kali:</p>
+      <code class="cmd">sudo apt install libqt6widgets6 qt6-qpa-plugins nasm gcc g++ binutils gdb make</code>
+      <p class="cmd-label">Arch:</p>
+      <code class="cmd">sudo pacman -Syu --needed qt6-base nasm gcc binutils gdb make</code>
+    </div>
+
+    <div class="boxed">
+      <p><b>Checksums:</b> <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/SHA256SUMS">SHA256SUMS</a></p>
+      <p>The Windows packages are not code-signed yet. If SmartScreen says "Windows protected your PC", choose <b>More info → Run anyway</b>.</p>
+      <p><b>Qt source code</b> (LGPL-3.0, used by the Windows packages): <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/qtbase-everywhere-src-6.8.3.tar.xz">qtbase</a> · <a href="https://github.com/P9mh/p9mh.github.io/releases/download/v0.2.1/qtsvg-everywhere-src-6.8.3.tar.xz">qtsvg</a></p>
+      <p><b>Found a problem?</b> <a href="https://github.com/P9mh/p9mh.github.io/issues">Report it here</a>.</p>
+    </div>
+  </aside>
+
+  <article>
+    <p>ASM Lab runs your program as a real process and pauses it after every machine instruction, so you can watch exactly what the CPU does: which registers change, how the stack grows and shrinks with PUSH, POP and CALL, and what each byte of memory holds. Changed values are highlighted, and the <b>Explain</b> panel says in plain words what the last instruction did ("RBX: 0x0 → 0x7"), with diagrams of the stack frame, pointers and value flow. It is made for learning: every panel is designed so that a beginner can follow along, and nothing it shows is guessed.</p>
+    <p>The <b>ABI Guard</b> catches the most confusing kind of assembly bug, a broken calling convention. If a procedure forgets to restore RBX, leaves the stack misaligned or unbalanced, or skips the shadow space, ASM Lab stops at the exact CALL or RET where the rule is broken and explains what went wrong, following the Windows x64 or System V rules. The editor understands assembly too: completion only offers operands that actually assemble, the real assembler checks your code as you type, and Go to Definition, Find References, formatting and quick fixes work for MASM, NASM and GAS.</p>
+    <p>ASM Lab also helps when assembly meets C and C++. It checks your assembly against its C declarations, tests a routine against a C version on 10,000 generated inputs, times both, and shows your code beside what the compiler made. <b>Inspect Built Executable</b> shows what the linker put into your program and how the loader placed it in memory. Projects can have many files, DLLs, static libraries or a Makefile, and everything also works from the command line with <code>asmlab-cli</code>. Below are screenshots of ASM Lab at work.</p>
+
+    <div class="shots">
+      <figure>
+        <a href="images/tour.webp"><img src="images/tour-small.webp" alt="Stepping through the tour sample: source, registers, stack, memory and the Explain panel" width="640" height="321"></a>
+        <figcaption>Stepping through the tour: registers, stack, memory and Explain</figcaption>
+      </figure>
+      <figure>
+        <a href="images/memory.webp"><img src="images/memory-small.webp" alt="A heap block in the Memory panel, with the bytes the last instruction wrote highlighted" width="640" height="321"></a>
+        <figcaption>Memory: a heap block, with the bytes just written highlighted</figcaption>
+      </figure>
+      <figure>
+        <a href="images/compare.webp"><img src="images/compare-small.webp" alt="Hand-written MASM beside the assembly the C compiler produced for the same function" width="640" height="371"></a>
+        <figcaption>Your assembly beside what the C compiler made of it</figcaption>
+      </figure>
+    </div>
+
+    <h2>Features</h2>
+    <ul class="features">
+      <li>Step Into, Step Over, Step Out, Run to Cursor and Set Next Instruction</li>
+      <li>Registers, flags, vector registers, stack, memory and memory map, updated after every step</li>
+      <li>Explain panel and diagrams: stack frame, pointers, memory before and after, value flow</li>
+      <li>ABI Guard for the Windows x64 and System V calling conventions</li>
+      <li>Completion that offers only operands that assemble, and live error checking</li>
+      <li>Breakpoints with conditions and hit counts, data breakpoints and watches</li>
+      <li>Disassembly in Intel or AT&amp;T syntax, with source lines</li>
+      <li>C and C++ next to assembly, with typed locals and reference tests</li>
+      <li>Inspect Built Executable: sections, imports, protections and the live loader view</li>
+      <li>Projects, DLLs, static libraries, Makefile projects and incremental builds</li>
+      <li>Built-in lessons and example projects for Windows and Linux</li>
+      <li><code>asmlab-cli</code>: build, run, trace and inspect from a terminal</li>
+    </ul>
+
+    <h2 id="start">First steps</h2>
+    <ol class="start">
+      <li>Install ASM Lab and open <b>File → Open Sample → NASM tour</b> (or the MASM <b>Tour</b> if Visual Studio is installed; on Linux, the NASM tour).</li>
+      <li>Press <b>F5</b>. The program is built and stops at its first instruction.</li>
+      <li>Press <b>F11</b> to run one instruction at a time, and watch the Registers, Stack and Explain panels.</li>
+      <li>Set a breakpoint with <b>F9</b> and press <b>F5</b> to run to it.</li>
+      <li>Try <b>File → New Project</b>, choose a kind and an assembler, and make the starter program your own.</li>
+    </ol>
+
+    <h2>License</h2>
+    <p>ASM Lab is freeware: free to download, use and share unchanged, for learning, teaching and any other work. The programs you write with it are yours. The packages include the license and the notices of the components they contain (Qt, NASM, LLVM's lld-link, Zydis and nlohmann/json).</p>
+  </article>
+</div>
+
+<footer>
+  <p>ASM Lab · Copyright © 2026 P9mh · Freeware</p>
+  <p><a href="https://github.com/P9mh/p9mh.github.io/releases">All releases</a> · <a href="https://github.com/P9mh/p9mh.github.io/issues">Report a problem</a></p>
+</footer>
+
+</body>
+</html>
